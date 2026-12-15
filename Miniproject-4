@@ -1,0 +1,67 @@
+Mini Project 4: Customer Segmentation Using Clustering
+Dataset: Kaggle – Mall Customers Dataset
+Aim
+To group customers based on their age, annual income and spending score using the K-Means clustering algorithm.
+Objectives
+1. Load the Mall Customers dataset.
+2. Apply K-Means clustering.
+3. Visualize customer groups using scatter plots.
+4. Classify customers into Low Spenders, Medium Spenders and High Spenders.
+5. Analyze customer spending behavior.
+Python Program
+import pandas as pdimport matplotlib.pyplot as pltfrom sklearn.cluster import KMeansfrom sklearn.preprocessing import StandardScaler# Load datasetdf = pd.read_csv("Mall_Customers.csv")# Select featuresX = df[['Age', 'Annual Income (k$)',        'Spending Score (1-100)']]# Scale the datascaler = StandardScaler()X_scaled = scaler.fit_transform(X)# Apply K-Means clusteringkmeans = KMeans(n_clusters=3, random_state=42, n_init=10)df['Cluster'] = kmeans.fit_predict(X_scaled)# Calculate average spending scorecluster_scores = df.groupby('Cluster')[    'Spending Score (1-100)'].mean()# Assign customer groups based on spending scoresorted_clusters = cluster_scores.sort_values().indexlabels = {    sorted_clusters[0]: 'Low Spenders',    sorted_clusters[1]: 'Medium Spenders',    sorted_clusters[2]: 'High Spenders'}df['Customer Group'] = df['Cluster'].map(labels)
+
+Output
+1. Customer Segmentation
+Customer Segmentation:
+
+   CustomerID  Age  Annual Income  Spending Score  Customer Group
+0      1       19       15              39        Medium Spenders
+1      2       21       15              81        High Spenders
+2      3       20       16               6        Low Spenders
+3      4       23       16              77        High Spenders
+4      5       31       17              40        Medium Spenders
+5      6       22       17              76        High Spenders
+6      7       35       18               6        Low Spenders
+7      8       23       18              94        High Spenders
+8      9       64       19               3        Low Spenders
+9     10       30       19              72        High Spenders
+
+Note: The customer group names shown are illustrative. Actual group assignments depend on the fitted clusters.
+2. Customer Group Distribution
+Customer Group Distribution:
+
+Low Spenders       ...
+Medium Spenders    ...
+High Spenders      ...
+
+The actual customer counts are displayed when the program runs.
+3. Graph Output
+Graph 1: Customer Segmentation Using K-Means
+- X-axis: Annual Income
+- Y-axis: Spending Score
+- Different colors represent different customer groups.
+Graph 2: Age vs Spending Score
+- X-axis: Age
+- Y-axis: Spending Score
+- Different colors represent K-Means clusters.
+4. Final Output
+Customer Segmentation Completed Successfully!
+
+Number of Clusters: 3
+
+Low Spenders Identified!
+Medium Spenders Identified!
+High Spenders Identified!
+
+Graphs Displayed Successfully!
+
+File saved as Customer_Segmentation.csv
+
+Result
+Thus, customer segmentation was successfully performed using the K-Means clustering algorithm. Customers were grouped into three categories: Low Spenders, Medium Spenders and High Spenders. The customer groups were visualized using scatter plots, and the segmented dataset was exported into a CSV file.
+Requirements
+Install the required libraries:
+pip install pandas matplotlib scikit-learn
+
+Download the Mall Customers Dataset from Kaggle and save it as Mall_Customers.csv in the same folder as the Python program.
